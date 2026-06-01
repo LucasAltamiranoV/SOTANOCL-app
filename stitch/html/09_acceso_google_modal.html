@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #141313;
+            color: #e5e2e1;
+            overflow: hidden;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 99;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus {
+            outline: none;
+            border-bottom-width: 2px !important;
+        }
+        .modal-slide-up {
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: grayscale(1) brightness(0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "stark-white": "#FFFFFF",
+                        "tertiary-container": "#e2e2e2",
+                        "on-secondary": "#303030",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "surface-dim": "#141313",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "inverse-primary": "#5d5f5f",
+                        "surface-container": "#201f1f",
+                        "surface-tint": "#c6c6c7",
+                        "secondary-container": "#474747",
+                        "primary-container": "#e2e2e2",
+                        "on-tertiary": "#2f3131",
+                        "outline-variant": "#444748",
+                        "on-secondary-container": "#b5b5b5",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-variant": "#353434",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-primary-fixed-variant": "#454747",
+                        "surface": "#141313",
+                        "on-primary-container": "#636565",
+                        "ink-black": "#000000",
+                        "tertiary": "#ffffff",
+                        "on-tertiary-container": "#636565",
+                        "background": "#141313",
+                        "on-background": "#e5e2e1",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed": "#1a1c1c",
+                        "on-primary": "#2f3131",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "inverse-on-surface": "#313030",
+                        "primary": "#ffffff",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "ghost-gray": "#1A1A1A",
+                        "secondary": "#c6c6c6",
+                        "on-error": "#690005",
+                        "deep-obsidian": "#0A0A0A",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline": "#8e9192",
+                        "surface-container-highest": "#353434",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#c4c7c8",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "80px",
+                        "stack-lg": "40px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display-xl": ["EB Garamond"],
+                        "headline-lg": ["EB Garamond"],
+                        "body-md": ["Hanken Grotesk"],
+                        "mono-ui": ["JetBrains Mono"],
+                        "headline-md": ["EB Garamond"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<div class="grain-overlay"></div>
+<!-- Background Content (Hidden/Blurred by Modal) -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop z-0 opacity-40 grayscale pointer-events-none">
+<header class="mb-stack-xl text-center">
+<h1 class="font-headline-lg text-[48px] tracking-tighter uppercase text-primary">SÓTANO</h1>
+</header>
+<section class="w-full max-w-sm space-y-12">
+<div class="space-y-6">
+<div class="group">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 block uppercase">Email</label>
+<input class="w-full bg-transparent border-b border-outline py-4 text-body-lg font-body-lg placeholder:text-surface-variant focus:border-primary transition-all duration-300" placeholder="nombre@ejemplo.com" type="email"/>
+</div>
+<div class="group">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 block uppercase">Contraseña</label>
+<input class="w-full bg-transparent border-b border-outline py-4 text-body-lg font-body-lg placeholder:text-surface-variant focus:border-primary transition-all duration-300" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full bg-stark-white text-ink-black font-label-caps text-label-caps py-6 transition-transform active:scale-95 uppercase tracking-widest">
+                Iniciar Sesión
+            </button>
+</section>
+</main>
+<!-- Overlay / Backdrop -->
+<div class="fixed inset-0 bg-black/70 backdrop-blur-custom z-[60] transition-opacity duration-500" id="overlay"></div>
+<!-- Google Login Modal (Mobile Bottom Sheet Style for aesthetic) -->
+<div class="fixed bottom-0 left-0 right-0 md:left-1/2 md:right-auto md:w-[400px] md:-translate-x-1/2 bg-deep-obsidian border-t border-outline-variant z-[70] modal-slide-up rounded-t-xl overflow-hidden shadow-[0_-20px_50px_rgba(0,0,0,0.8)]" id="google-modal">
+<!-- Modal Handle for Mobile -->
+<div class="w-12 h-1 bg-surface-variant rounded-full mx-auto mt-3 mb-6 md:hidden"></div>
+<div class="px-8 pb-10 pt-2 md:pt-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-8 h-8 flex items-center justify-center">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+</div>
+<h2 class="font-body-lg text-on-surface font-bold text-lg">Elegir una cuenta</h2>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8">
+                para continuar en <span class="text-primary font-mono-ui lowercase">sotano.cl</span>
+</p>
+<div class="space-y-2">
+<!-- User Account 1 -->
+<button class="w-full flex items-center p-4 hover:bg-surface-container transition-colors rounded-lg group">
+<img alt="User" class="w-12 h-12 rounded-full border border-outline-variant group-hover:border-primary transition-colors" data-alt="A close-up portrait of a stylish man with a minimalist aesthetic, wearing a high-collared black archival jacket. The lighting is dramatic and moody with deep shadows, set against a dark charcoal background. The photo is grainy and cinematic, perfectly matching a high-fashion underground brand identity in a monochrome dark mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIZeyrx7nsttCd99yAQ6A0A_7OvsX6o6uYl8WulOXI233a6z_R9tXbjz5VZrVvJ-QF_BpsfpBCDH1XEPzOyKDQpdgqtVDt1Rgzrs3z9f5EL6BU57xTFKZszhWz04VGFccOL0eMgwL-Tp9xbJHFcZLmMj3Q7OCOGXYqka2CTviX4fH2MlqRauUoQ1AWkghSMODwAf7y1h6igB9qZEJCRCBSENgv8qV15zUwkV1XhTwtP-T3yrTnA5TQVjd4uqdUo50nTuV5ezdChsE"/>
+<div class="ml-4 text-left">
+<div class="font-body-lg text-on-surface font-semibold">Sebastian V.</div>
+<div class="font-mono-ui text-xs text-on-surface-variant">s.valenzuela@gmail.com</div>
+</div>
+</button>
+<!-- User Account 2 -->
+<button class="w-full flex items-center p-4 hover:bg-surface-container transition-colors rounded-lg group">
+<img alt="User" class="w-12 h-12 rounded-full border border-outline-variant group-hover:border-primary transition-colors" data-alt="A portrait of a woman with an edgy, high-fashion editorial look, featuring sleek hair and avant-garde makeup. She wears a structured black leather piece. The image is captured in low-key lighting with high contrast, dominated by deep obsidian tones and stark white highlights, reflecting an underground showroom atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbflO5Q2YGHM9by4Tt6hf-8gi1i-1GTNNvVCcsTojYB8k0TVDhSh6_-YwwbZobDhRefeyiEI7p0Q0i3OAI6wcPnuW9VGjFMZx1bmTFaKrpwUbXz0RKiIWmqTvy-q3U0uewqzSrMlm1m8DeK-B7l8oEmc3MljbqBe4BYt7l_07C3VhPbCsu3T90A-v1T6grhfr38D7iGiRzSdnH1pwK6dQFtvQb8CoERIKPO20BlpMRfqTiFlUuXbui5NXA15acVTkYFeymxsqO3ec"/>
+<div class="ml-4 text-left">
+<div class="font-body-lg text-on-surface font-semibold">Martina Lagos</div>
+<div class="font-mono-ui text-xs text-on-surface-variant">martina.lg@outlook.com</div>
+</div>
+</button>
+<!-- Use another account -->
+<button class="w-full flex items-center p-4 hover:bg-surface-container transition-colors rounded-lg group mt-2">
+<div class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">person_add</span>
+</div>
+<div class="ml-4 text-left">
+<div class="font-body-lg text-on-surface">Usar otra cuenta</div>
+</div>
+</button>
+</div>
+<div class="mt-10 pt-6 border-t border-surface-variant">
+<p class="text-[11px] text-on-tertiary-fixed-variant leading-relaxed">
+                    Para continuar, Google compartirá tu nombre, dirección de correo electrónico, preferencia de idioma y foto de perfil con SÓTANO. Antes de usar esta aplicación, puedes revisar la <a class="underline text-on-surface hover:text-primary" href="#">política de privacidad</a> y las <a class="underline text-on-surface hover:text-primary" href="#">condiciones de servicio</a> de SÓTANO.
+                </p>
+</div>
+</div>
+</div>
+<!-- Scripts for simple interaction -->
+<script>
+        document.getElementById('overlay').addEventListener('click', function() {
+            const modal = document.getElementById('google-modal');
+            const overlay = document.getElementById('overlay');
+            
+            modal.style.transition = 'transform 0.3s ease-in';
+            modal.style.transform = 'translateY(100%)';
+            overlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        });
+
+        // Small interaction: make account buttons "log in"
+        const accountButtons = document.querySelectorAll('button:not([id])');
+        accountButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.style.backgroundColor = 'rgba(255,255,255,0.05)';
+                setTimeout(() => {
+                    window.location.reload(); // Simple mock refresh
+                }, 800);
+            });
+        });
+    </script>
+</body></html>

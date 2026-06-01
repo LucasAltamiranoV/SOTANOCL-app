@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#3a3939",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#636565",
+                    "on-background": "#e5e2e1",
+                    "stark-white": "#FFFFFF",
+                    "surface-container-low": "#1c1b1b",
+                    "error-container": "#93000a",
+                    "secondary-container": "#474747",
+                    "deep-obsidian": "#0A0A0A",
+                    "on-primary": "#2f3131",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "background": "#141313",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed-variant": "#474747",
+                    "error": "#ffb4ab",
+                    "ink-black": "#000000",
+                    "primary": "#ffffff",
+                    "on-secondary": "#303030",
+                    "primary-container": "#e2e2e2",
+                    "secondary-fixed": "#e2e2e2",
+                    "surface-container": "#201f1f",
+                    "surface": "#141313",
+                    "surface-container-highest": "#353434",
+                    "on-surface": "#e5e2e1",
+                    "surface-tint": "#c6c6c7",
+                    "primary-fixed": "#e2e2e2",
+                    "on-secondary-fixed": "#1b1b1b",
+                    "outline": "#8e9192",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "ghost-gray": "#1A1A1A",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary": "#2f3131",
+                    "surface-variant": "#353434",
+                    "surface-dim": "#141313",
+                    "on-primary-container": "#636565",
+                    "tertiary-container": "#e2e2e2",
+                    "on-primary-fixed-variant": "#454747",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-secondary-container": "#b5b5b5",
+                    "on-surface-variant": "#c4c7c8",
+                    "secondary": "#c6c6c6",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary": "#ffffff",
+                    "outline-variant": "#444748",
+                    "on-primary-fixed": "#1a1c1c",
+                    "inverse-primary": "#5d5f5f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-xl": "80px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "stack-lg": "40px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk", "sans-serif"],
+                    "display-xl-mobile": ["EB Garamond", "serif"],
+                    "headline-md": ["EB Garamond", "serif"],
+                    "label-caps": ["Hanken Grotesk", "sans-serif"],
+                    "headline-lg": ["EB Garamond", "serif"],
+                    "mono-ui": ["JetBrains Mono", "monospace"],
+                    "display-xl": ["EB Garamond", "serif"],
+                    "body-lg": ["Hanken Grotesk", "sans-serif"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #141313;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC9kpaJPP5E7FBqKp20wJ-DXYMlQkU5JCuPPjUNPTljKnqMRbixrO_D_Pn3nk7rLu877KHF338tilcvyKNfJ85dO514wln3KN1zkA-Ls6VM6GVAEC7V5lNUcxATriXeYf-hKT6yyO7lHRwghH9MPSTduBco6RGrGL9PVJKShZP4jmCMYXWbaPqNrn77_if44tbOZgVZWfI1f9Q1A1WzACNavwYUjmyse9uSde2lK7Wi6AMunfzjbRsiV4XrYgW_sBbs8hx1eXLY40k);
+    background-blend-mode: overlay
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuClzlezmoEgary9mZak3ie9VmIhy-0OxcWAwXWX1QkpZVlO4EQWdn4OLAMYOhLqp3BF6xdLML0tSwniYAC42BoSg--d394NZOBt3vXdIO2bJHDCmbDR6yFYQtNbGdKBlKvL4L_xnxkeODBixspN56I7TupWJL5drkQxb7WjyEUrxI5ABgfDaXMM6cXM3Iy0sIqRjiayIW5aGGbWBYYIJ8iaSXKXaZw5sb1uqpr9VLls58n51Yn-2G-yBUcTtpqq8bRwUoLleN7gjIc)
+    }
+.brutalist-border {
+    border: 1px solid #fff
+    }
+.brutalist-input {
+    border: none;
+    border-bottom: 1px solid #fff;
+    background: transparent;
+    border-radius: 0 !important
+    }
+.brutalist-input:focus {
+    outline: none;
+    border-bottom: 2px solid #fff;
+    box-shadow: none
+    }
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.5em
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-background min-h-screen font-body-md overflow-x-hidden">
+<div class="grain-overlay"></div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-background border-b border-primary h-16 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button aria-label="Volver" class="flex items-center justify-center p-2 hover:bg-primary hover:text-background transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary tracking-widest uppercase">SÓTANO</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined opacity-0" data-icon="shopping_bag">shopping_bag</span>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto pb-20">
+<!-- Header Section -->
+<header class="mb-stack-lg border-l-2 border-primary pl-6 py-2">
+<p class="font-label-caps text-label-caps text-outline mb-2">SOPORTE TÉCNICO</p>
+<h2 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-primary leading-none">CENTRO DE AYUDA</h2>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Context Text -->
+<div class="md:col-span-4 mb-8 md:mb-0">
+<div class="brutalist-border p-6 bg-deep-obsidian">
+<p class="font-mono-ui text-mono-ui text-outline-variant mb-4 uppercase">Instrucciones</p>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-6">
+                        "El archivo es eterno, la duda es temporal. Describe tu inconveniente con precisión quirúrgica."
+                    </p>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps">Respuesta: 24-48H</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+<span class="font-label-caps text-label-caps">Cifrado de Extremo a Extremo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ticket Form -->
+<div class="md:col-span-8">
+<form class="space-y-12">
+<!-- Subject Field -->
+<div class="group">
+<label class="font-label-caps text-label-caps text-primary block mb-2 uppercase" for="asunto">Asunto</label>
+<input class="brutalist-input w-full py-4 text-body-lg font-body-lg text-primary placeholder:text-outline-variant focus:placeholder:opacity-0 transition-all" id="asunto" placeholder="Breve descripción de la consulta" type="text"/>
+</div>
+<!-- Category Field -->
+<div class="group">
+<label class="font-label-caps text-label-caps text-primary block mb-2 uppercase" for="categoria">Categoría</label>
+<select class="brutalist-input w-full py-4 text-body-lg font-body-lg text-primary appearance-none focus:ring-0" id="categoria">
+<option disabled="" selected="" value="">Selecciona una opción</option>
+<option value="pedidos">Logística y Pedidos</option>
+<option value="archivo">Curaduría de Archivo</option>
+<option value="cuenta">Gestión de Identidad</option>
+<option value="pagos">Transacciones y Errores</option>
+<option value="otro">Misceláneo</option>
+</select>
+</div>
+<!-- Message Field -->
+<div class="group">
+<label class="font-label-caps text-label-caps text-primary block mb-2 uppercase" for="mensaje">Mensaje</label>
+<textarea class="brutalist-input w-full py-4 text-body-lg font-body-lg text-primary placeholder:text-outline-variant focus:placeholder:opacity-0 transition-all resize-none" id="mensaje" placeholder="Detalla tu situación aquí..." rows="6"></textarea>
+</div>
+<!-- Submit Button -->
+<div class="pt-8">
+<button class="w-full md:w-auto px-12 py-5 bg-stark-white text-ink-black font-label-caps text-label-caps hover:bg-ink-black hover:text-stark-white border border-stark-white transition-all duration-300 active:scale-95 uppercase flex items-center justify-center gap-4" type="submit">
+                            Enviar Ticket
+                            <span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Aesthetic Imagery Component -->
+</main>
+<!-- BottomNavBar (Hidden on desktop as per rules) -->
+<script>
+        // Simple micro-interaction for the back button
+        document.querySelector('[data-icon="arrow_back"]').parentElement.addEventListener('click', () => {
+            window.history.back();
+        });
+
+        // Form Submission visual feedback
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'PROCESANDO...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'ENVIADO';
+                btn.classList.replace('bg-stark-white', 'bg-primary-container');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-primary-container', 'bg-stark-white');
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

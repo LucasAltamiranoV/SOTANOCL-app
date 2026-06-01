@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #141313;
+    color: #e5e2e1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDKTYilVN4HLk09-Ernr-nGgrtvkxUss9JwsMzS5aT5MZprTnYsEw1Xa0UIOLJrDkWmtFjF3ssJrcIL9zYA8ZKOdZ8v3WZmoxTFkB6jG9NdGkS4dbJ5IPcCU5-gMkc0JUvi8bK8nfCR5jEvIkJxfaOqyY6UhP9yOXcIgkQZZDfCmCQQKnOFVKiYS3yx3_QPpN2kRG4F64Z4sR6TScKKp_lD-2LDRlyw64gUnvBCB3WeCFyv2nP9cni76Ro8mQqnGPv9tQTLOOxwiYs)
+    }
+.selection-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+    }
+.selection-card input:checked + div {
+    background-color: #fff;
+    color: #000
+    }
+.selection-card input:checked + div .material-symbols-outlined {
+    color: #000
+    }
+.custom-cursor {
+    width: 20px;
+    height: 20px;
+    border: 1px solid white;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#454747",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "surface": "#141313",
+                        "outline": "#8e9192",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary": "#2f3131",
+                        "ink-black": "#000000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#2f3131",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "stark-white": "#FFFFFF",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "outline-variant": "#444748",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#ffffff",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#c6c6c7",
+                        "tertiary-container": "#e2e2e2",
+                        "surface-variant": "#353434",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#5d5f5f",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-background": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-secondary": "#303030",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#1a1c1c",
+                        "inverse-on-surface": "#313030",
+                        "surface-bright": "#3a3939",
+                        "surface-container": "#201f1f",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#353434",
+                        "primary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#c4c7c8",
+                        "secondary-container": "#474747",
+                        "deep-obsidian": "#0A0A0A",
+                        "primary-container": "#e2e2e2",
+                        "background": "#141313",
+                        "tertiary": "#ffffff",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-dim": "#141313",
+                        "on-secondary-container": "#b5b5b5",
+                        "secondary": "#c6c6c6",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-primary-container": "#636565",
+                        "ghost-gray": "#1A1A1A",
+                        "on-tertiary-container": "#636565"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "80px",
+                        "unit": "4px",
+                        "stack-lg": "40px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["EB Garamond"],
+                        "mono-ui": ["JetBrains Mono"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["EB Garamond"],
+                        "headline-lg": ["EB Garamond"],
+                        "display-xl-mobile": ["EB Garamond"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-stark-white selection:text-ink-black min-h-screen flex flex-col font-body-md text-body-md">
+<div class="grain-overlay"></div>
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-xl relative z-10">
+<header class="mb-stack-xl flex flex-col items-center animate-fadeIn">
+<img alt="SÓTANO Logo" class="w-32 md:w-48 mb-stack-lg object-contain transition-transform duration-700 hover:scale-105" src="https://lh3.googleusercontent.com/aida/ADBb0uhFzJx8NajsR0sqKQmyPAK_rJB2pE73zNQJuRMAls1sBsEb1ukT5bbHeFWvpUbX7NsT-as6sHVFKVcOM3miAsisJxBLf29sJvyLzV7ESzjNg3t9Rapg3Uv1OycRwCIRjsZFQJQW10ozp0oq761kFfrFoFrw1OJLSaVE76HMfwOO9YFhgJHy_a06Yf1NsD7Cu2TH79ayPM_tPplg50xej2R_Eb76IZqtHeAO3nC5Q5a3cgua3Oi_EDV_hn4"/>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary border-y border-outline-variant py-4 mb-gutter">
+                MÉTODO DE VERIFICACIÓN
+            </h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-center max-w-xs md:max-w-md">
+                SELECCIONA CÓMO DESEAS VALIDAR TU IDENTIDAD.
+            </p>
+</header>
+<form class="w-full max-w-lg space-y-gutter">
+<div class="grid grid-cols-1 gap-gutter">
+<label class="selection-card relative cursor-pointer group">
+<input checked="" class="sr-only peer" name="verification_method" type="radio" value="email"/>
+<div class="flex items-center justify-between p-stack-lg border border-outline-variant bg-deep-obsidian group-hover:border-primary transition-all duration-300">
+<div class="flex items-center space-x-gutter">
+<span class="material-symbols-outlined text-primary text-3xl transition-transform duration-300 group-hover:scale-110" data-icon="mail">mail</span>
+<span class="font-label-caps text-label-caps tracking-[0.2em]">CORREO ELECTRÓNICO</span>
+</div>
+<div class="w-4 h-4 border border-outline-variant flex items-center justify-center">
+<div class="w-2 h-2 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</label>
+<label class="selection-card relative cursor-pointer group">
+<input class="sr-only peer" name="verification_method" type="radio" value="faceid"/>
+<div class="flex items-center justify-between p-stack-lg border border-outline-variant bg-deep-obsidian group-hover:border-primary transition-all duration-300">
+<div class="flex items-center space-x-gutter">
+<span class="material-symbols-outlined text-primary text-3xl transition-transform duration-300 group-hover:scale-110" data-icon="faceid">face</span>
+<span class="font-label-caps text-label-caps tracking-[0.2em]">FACE ID</span>
+</div>
+<div class="w-4 h-4 border border-outline-variant flex items-center justify-center">
+<div class="w-2 h-2 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</label>
+</div>
+<div class="pt-stack-lg flex flex-col items-center">
+<button class="w-full md:w-auto md:min-w-[280px] h-16 bg-stark-white text-ink-black font-label-caps text-label-caps flex items-center justify-center hover:bg-ink-black hover:text-stark-white border border-stark-white transition-all duration-300 active:scale-95 group" type="submit">
+                    CONFIRMAR
+                    <span class="material-symbols-outlined ml-2 transition-transform duration-300 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<a class="mt-gutter font-mono-ui text-mono-ui text-on-surface-variant hover:text-primary transition-colors uppercase tracking-tighter" href="#">
+                    Volver a inicio
+                </a>
+</div>
+</form>
+<footer class="mt-stack-xl opacity-30">
+<div class="font-mono-ui text-[10px] tracking-[0.3em] text-on-surface-variant">
+                EST. 2024 / ARCHIVAL FOOTWEAR &amp; GARMENTS
+            </div>
+</footer>
+</main>
+<script>
+        // Custom cursor movement
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hover effects for cursor
+        const interactiveElements = document.querySelectorAll('button, a, label, input');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursor.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Subtle animation for cards on interaction
+        document.querySelectorAll('.selection-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Potential feedback logic
+            });
+        });
+
+        // Simple form handling to prevent default in demo
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            console.log('Verification method confirmed');
+        });
+    </script>
+</body></html>

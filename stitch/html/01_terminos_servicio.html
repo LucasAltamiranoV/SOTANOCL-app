@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>::-webkit-scrollbar {
+    width: 2px
+    }
+::-webkit-scrollbar-track {
+    background: #000
+    }
+::-webkit-scrollbar-thumb {
+    background: #fff
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAEvVcqRJ5JZxL0XAet9YqpBmiD3O1QkOTqqgtrhLkFBRDLEHuPrA-jXzBsaXWsrQcOoGdZHrHM1m1WsAnBPvS1crJi4RmybV7kmHtj5zC5wQPpOTqJ_xM2jEA-DAWExVvuvqXqrcJZlO77pP9Cw_o2lVNPZYPPSmjn9AFklaWlAWlwJCEclank6Z5H56_Z8rgYCE5gQXcUmnIfzTG3VVVjTLnI4u37Hf_uO1VontuKgwoen1pKLysQqK9oNLWN2EdrNVQBjKqzDbw)
+    }
+.legal-content p {
+    margin-bottom: 24px
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#3a3939",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#636565",
+                        "on-background": "#e5e2e1",
+                        "stark-white": "#FFFFFF",
+                        "surface-container-low": "#1c1b1b",
+                        "error-container": "#93000a",
+                        "secondary-container": "#474747",
+                        "deep-obsidian": "#0A0A0A",
+                        "on-primary": "#2f3131",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "background": "#141313",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-secondary-fixed-variant": "#474747",
+                        "error": "#ffb4ab",
+                        "ink-black": "#000000",
+                        "primary": "#ffffff",
+                        "on-secondary": "#303030",
+                        "primary-container": "#e2e2e2",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-container": "#201f1f",
+                        "surface": "#141313",
+                        "surface-container-highest": "#353434",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#c6c6c7",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "outline": "#8e9192",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "ghost-gray": "#1A1A1A",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary": "#2f3131",
+                        "surface-variant": "#353434",
+                        "surface-dim": "#141313",
+                        "on-primary-container": "#636565",
+                        "tertiary-container": "#e2e2e2",
+                        "on-primary-fixed-variant": "#454747",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary-container": "#b5b5b5",
+                        "on-surface-variant": "#c4c7c8",
+                        "secondary": "#c6c6c6",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "outline-variant": "#444748",
+                        "on-primary-fixed": "#1a1c1c",
+                        "inverse-primary": "#5d5f5f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-xl": "80px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "stack-lg": "40px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["hankenGrotesk"],
+                        "display-xl-mobile": ["ebGaramond"],
+                        "headline-md": ["ebGaramond"],
+                        "label-caps": ["hankenGrotesk"],
+                        "headline-lg": ["ebGaramond"],
+                        "mono-ui": ["jetbrainsMono"],
+                        "display-xl": ["ebGaramond"],
+                        "body-lg": ["hankenGrotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-ink-black text-on-surface selection:bg-primary selection:text-ink-black overflow-x-hidden">
+<div class="grain-overlay"></div>
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background border-b border-primary flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop">
+<button aria-label="Back" class="active:scale-95 transition-transform duration-100 flex items-center">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg md:text-headline-lg text-primary tracking-widest uppercase">SÓTANO</h1>
+<button aria-label="Cart" class="active:scale-95 transition-transform duration-100 flex items-center">
+<span class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</header>
+<main class="pt-32 pb-stack-xl px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+<!-- Hero Header -->
+<div class="mb-stack-lg border-l-2 border-primary pl-6">
+<p class="font-label-caps text-label-caps text-primary opacity-60 mb-2">LEGAL / POLÍTICAS</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase tracking-tight">TÉRMINOS DEL ARCHIVO</h2>
+<div class="mt-4 font-mono-ui text-mono-ui text-outline uppercase">ÚLTIMA ACTUALIZACIÓN: NOVIEMBRE 2023</div>
+</div>
+<!-- Content Section -->
+<div class="legal-content font-headline-md text-headline-md text-on-surface space-y-stack-lg">
+<section>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6 border-b border-outline-variant pb-2">1. USO DEL SERVICIO</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    SÓTANO es una plataforma de archivo y curaduría de indumentaria de vanguardia. Al acceder a nuestro catálogo, usted acepta los términos de rigor y respeto hacia la propiedad intelectual de los diseñadores presentados. El acceso al servicio está restringido a individuos con capacidad legal para transaccionar en el mercado de archivo.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Cualquier uso indebido de las imágenes, metadatos o descripciones técnicas de las piezas resultará en la revocación inmediata de su acceso al archivo digital y físico.
+                </p>
+</section>
+<section>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6 border-b border-outline-variant pb-2">2. CURADURÍA Y AUTENTICIDAD</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Cada pieza listada en SÓTANO ha sido sometida a un riguroso proceso de autenticación por expertos en historia de la moda. Garantizamos la procedencia de cada artículo. Sin embargo, debido a la naturaleza vintage y de archivo de los productos, las imperfecciones se consideran parte de la narrativa histórica de la prenda.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic">
+                    "La pátina del tiempo no es un defecto, sino un certificado de existencia."
+                </p>
+</section>
+<section>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6 border-b border-outline-variant pb-2">3. PRIVACIDAD</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Su privacidad es absoluta. SÓTANO opera bajo protocolos de encriptación de nivel industrial. No compartimos datos de adquisición con terceros. Su historial de curaduría personal permanece en nuestro "búnker" digital, accesible solo para usted bajo protocolos de seguridad de dos factores.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Nos reservamos el derecho de utilizar datos anonimizados para el estudio de tendencias macro en el mercado de archivo sin comprometer su identidad individual.
+                </p>
+</section>
+<section>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6 border-b border-outline-variant pb-2">4. LOGÍSTICA DE ARCHIVO</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Los envíos se realizan en embalajes técnicos diseñados para la conservación textil. SÓTANO no se hace responsable por demoras en aduanas internacionales, aunque asistimos en toda la documentación necesaria para piezas de valor museístico.
+                </p>
+</section>
+</div>
+<!-- Back Button -->
+<div class="mt-stack-xl flex flex-col items-center">
+<button class="group relative w-full md:w-80 h-16 border-2 border-primary bg-ink-black overflow-hidden transition-all duration-300 hover:bg-primary">
+<span class="relative z-10 font-label-caps text-label-caps text-primary group-hover:text-ink-black transition-colors duration-300">VOLVER</span>
+<div class="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</button>
+<div class="mt-8">
+<span class="font-mono-ui text-mono-ui text-outline uppercase tracking-widest">SÓTANO / ARCHIVE / 2024</span>
+</div>
+</div>
+</main>
+<!-- Decorative Elements -->
+<div class="fixed bottom-10 right-10 hidden lg:block opacity-20 rotate-90 origin-right">
+<span class="font-mono-ui text-mono-ui text-primary uppercase tracking-[1em]">ESTO ES UNA TRANSACCIÓN CULTURAL</span>
+</div>
+<!-- Micro-interaction script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100');
+                        entry.target.classList.remove('opacity-40');
+                        entry.target.style.transition = 'opacity 0.8s ease-in-out, transform 0.8s ease-out';
+                        entry.target.style.transform = 'translateY(0)';
+                    } else {
+                        entry.target.classList.add('opacity-40');
+                        entry.target.style.transform = 'translateY(10px)';
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                section.classList.add('opacity-40');
+                section.style.transform = 'translateY(10px)';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

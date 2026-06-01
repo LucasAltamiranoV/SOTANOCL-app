@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #141313;
+    color: #e5e2e1;
+    margin: 0;
+    overflow: hidden;
+    font-family: "Hanken Grotesk", sans-serif
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA29laW180MzlycoOXgBxKZBbOM7Vfm3RQP0UsHDY12Sn3E0XvjgG9opTqdH902Xxf3v1Aq-DC2-nbCLgHK9EqmnbXOje4csMOLAg1Nf-guEgU-GT9xZgRjsAKTv1j4ByJfoezMtVeXVHM_56o9pIujIZzl0eveKLcpjHDHoTc6Hwma390kAu1bj97mQRN1RHnNkgTKOu9a7W4WPF6i42cxPIOuCq7ToVY7POpVErSSE1laqdVBVNAHWhxHtDwfOHpWtCIbx0ota8g)
+    }
+@keyframes gothicPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+        border-width: 1px;
+        } 50% {
+        transform: scale(1.15);
+        opacity: 0.3;
+        border-width: 2px;
+        } 100% {
+        transform: scale(1.3);
+        opacity: 0;
+        border-width: 1px;
+        }
+    }
+.pulse-ring {
+    position: absolute;
+    border: 1px solid #FFF;
+    border-radius: 50%;
+    animation: gothicPulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite
+    }
+.pulse-ring:nth-child(2) {
+    animation-delay: 1s
+    }
+.pulse-ring:nth-child(3) {
+    animation-delay: 2s
+    }
+.loading-text {
+    letter-spacing: 0.4em
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 200, "GRAD" 0, "opsz" 48
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "stark-white": "#FFFFFF",
+                      "tertiary-container": "#e2e2e2",
+                      "on-secondary": "#303030",
+                      "primary-fixed-dim": "#c6c6c7",
+                      "surface-dim": "#141313",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "inverse-primary": "#5d5f5f",
+                      "surface-container": "#201f1f",
+                      "surface-tint": "#c6c6c7",
+                      "secondary-container": "#474747",
+                      "primary-container": "#e2e2e2",
+                      "on-tertiary": "#2f3131",
+                      "outline-variant": "#444748",
+                      "on-secondary-container": "#b5b5b5",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-variant": "#353434",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "on-secondary-fixed-variant": "#474747",
+                      "on-primary-fixed-variant": "#454747",
+                      "surface": "#141313",
+                      "on-primary-container": "#636565",
+                      "ink-black": "#000000",
+                      "tertiary": "#ffffff",
+                      "on-tertiary-container": "#636565",
+                      "background": "#141313",
+                      "on-background": "#e5e2e1",
+                      "surface-bright": "#3a3939",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-surface": "#e5e2e1",
+                      "on-primary-fixed": "#1a1c1c",
+                      "on-primary": "#2f3131",
+                      "primary-fixed": "#e2e2e2",
+                      "on-secondary-fixed": "#1b1b1b",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "inverse-on-surface": "#313030",
+                      "primary": "#ffffff",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "ghost-gray": "#1A1A1A",
+                      "secondary": "#c6c6c6",
+                      "on-error": "#690005",
+                      "deep-obsidian": "#0A0A0A",
+                      "surface-container-lowest": "#0e0e0e",
+                      "tertiary-fixed": "#e2e2e2",
+                      "outline": "#8e9192",
+                      "surface-container-highest": "#353434",
+                      "secondary-fixed-dim": "#c6c6c6",
+                      "on-surface-variant": "#c4c7c8",
+                      "error": "#ffb4ab"
+              },
+              "spacing": {
+                      "stack-xl": "80px",
+                      "stack-lg": "40px",
+                      "margin-mobile": "20px",
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "body-lg": ["hankenGrotesk"],
+                      "label-caps": ["hankenGrotesk"],
+                      "display-xl": ["ebGaramond"],
+                      "headline-lg": ["ebGaramond"],
+                      "body-md": ["hankenGrotesk"],
+                      "mono-ui": ["jetbrainsMono"],
+                      "headline-md": ["ebGaramond"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                      "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col justify-center items-center">
+<div class="grain-overlay"></div>
+<!-- Hidden Navigation Shell as per task (Transition screen suppresses nav) -->
+<main class="relative z-10 flex flex-col items-center justify-center space-y-stack-lg">
+<!-- Branding Top Anchor -->
+<div class="absolute top-[-15vh] w-full text-center">
+<h1 class="font-headline-lg text-headline-lg tracking-tighter text-primary uppercase opacity-20">SÓTANO</h1>
+</div>
+<!-- Central Animation -->
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Pulsing Rings -->
+<div class="pulse-ring w-24 h-24"></div>
+<div class="pulse-ring w-32 h-32"></div>
+<div class="pulse-ring w-40 h-40"></div>
+<!-- Google Icon Hub -->
+<div class="relative z-20 bg-background border border-primary p-6 rounded-none flex items-center justify-center">
+<svg fill="none" height="40" viewbox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#FFFFFF"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#FFFFFF"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FFFFFF"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#FFFFFF"></path>
+</svg>
+</div>
+</div>
+<!-- Semantic Text Area -->
+<div class="text-center space-y-4 pt-8">
+<h2 class="font-headline-md text-headline-md uppercase loading-text text-primary">
+                SINCRONIZANDO CON EL ARCHIVO...
+            </h2>
+<div class="flex items-center justify-center space-x-2">
+<span class="font-mono-ui text-mono-ui text-on-surface-variant opacity-50 uppercase">Autenticando Identidad Digital</span>
+<span class="w-1 h-1 bg-primary rounded-full animate-ping"></span>
+</div>
+</div>
+</main>
+<!-- Bottom Tech Details -->
+<div class="fixed bottom-margin-desktop w-full px-margin-desktop flex justify-between items-end">
+<div class="border-l border-primary pl-4 py-2">
+<p class="font-mono-ui text-[10px] text-on-surface-variant uppercase tracking-widest">Protocolo: 0x992_SOTANO</p>
+<p class="font-mono-ui text-[10px] text-on-surface-variant uppercase tracking-widest">Estado: Encriptación Activa</p>
+</div>
+<div class="text-right">
+<span class="font-mono-ui text-[10px] text-primary uppercase tracking-[0.3em]">Sesión Segura</span>
+</div>
+</div>
+<!-- Decorative Corner Accents (Brutalist style) -->
+<div class="fixed top-0 left-0 w-8 h-8 border-t border-l border-primary m-4"></div>
+<div class="fixed top-0 right-0 w-8 h-8 border-t border-r border-primary m-4"></div>
+<div class="fixed bottom-0 left-0 w-8 h-8 border-b border-l border-primary m-4"></div>
+<div class="fixed bottom-0 right-0 w-8 h-8 border-b border-r border-primary m-4"></div>
+<script>
+        // Micro-interaction: random subtle flicker of the text to simulate old terminal sync
+        const loadingText = document.querySelector('.loading-text');
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                loadingText.style.opacity = '0.7';
+                setTimeout(() => {
+                    loadingText.style.opacity = '1';
+                }, 50);
+            }
+        }, 500);
+
+        // Redirect simulation after sync
+        setTimeout(() => {
+            console.log('Synchronized. Redirecting to Archive...');
+        }, 6000);
+    </script>
+</body></html>

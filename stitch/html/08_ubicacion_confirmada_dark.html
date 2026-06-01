@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;family=EB+Garamond:wght@500&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#e2e2e2",
+                    "on-primary-fixed": "#1a1c1c",
+                    "on-primary-fixed-variant": "#454747",
+                    "surface-container-high": "#2a2a2a",
+                    "on-surface-variant": "#c4c7c8",
+                    "outline": "#8e9192",
+                    "ink-black": "#000000",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "stark-white": "#FFFFFF",
+                    "on-secondary-fixed": "#1b1b1b",
+                    "ghost-gray": "#1A1A1A",
+                    "on-primary": "#2f3131",
+                    "deep-obsidian": "#0A0A0A",
+                    "surface-variant": "#353434",
+                    "outline-variant": "#444748",
+                    "surface": "#141313",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#141313",
+                    "primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#474747",
+                    "on-primary-container": "#636565",
+                    "surface-container-highest": "#353434",
+                    "primary-fixed": "#e2e2e2",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed": "#e2e2e2",
+                    "secondary": "#c6c6c6",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-secondary-container": "#b5b5b5",
+                    "surface-container": "#201f1f",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#e2e2e2",
+                    "tertiary-container": "#e2e2e2",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "error-container": "#93000a",
+                    "secondary-container": "#474747",
+                    "tertiary": "#ffffff",
+                    "surface-bright": "#3a3939",
+                    "on-secondary": "#303030",
+                    "surface-tint": "#c6c6c7",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-surface": "#e5e2e1",
+                    "background": "#141313",
+                    "inverse-on-surface": "#313030",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#2f3131",
+                    "on-background": "#e5e2e1",
+                    "on-tertiary-container": "#636565",
+                    "inverse-primary": "#5d5f5f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "unit": "4px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "stack-xl": "80px",
+                    "stack-lg": "40px"
+            },
+            "fontFamily": {
+                    "mono-ui": ["JetBrains Mono"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["EB Garamond"],
+                    "display-xl": ["EB Garamond"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["EB Garamond"],
+                    "display-xl-mobile": ["EB Garamond"]
+            },
+            "fontSize": {
+                    "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #141313;
+    color: #e5e2e1;
+    overflow-x: hidden
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDS9t-i69V2WyypQjMX5bvbS5CmDItWdnAoYzarQe_JLjrzHO0Uq7sMNjndSR6ZQI4FfC30C357loMbERK_fjVjRshMKXS3gPbSenORlte7Af3ONMakZDaSFoauOpsGoAFrPV8ih54iIOO68kcq2kZVjC4wXLBqa83D3h3AkU0udaiThYBZI0YZc2PNXyhnR4GNdzd2ULS0X667fFE7fan_Y05IPFkQVdFeToWNhwBIk9XtHaH35Pnlns6jComxMFlKWY3y0X-QzVM)
+    }
+.gothic-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4)
+    }
+.border-technical {
+    border: 1px solid rgba(255, 255, 255, 0.2)
+    }</style>
+</head>
+<body class="font-body-md bg-background selection:bg-primary selection:text-ink-black">
+<div class="grain-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background border-b border-white flex justify-between items-center px-margin-mobile h-16 md:px-margin-desktop">
+<div class="flex items-center">
+<button class="text-primary hover:bg-primary hover:text-ink-black transition-colors duration-200 p-2 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+<div class="flex items-center justify-center">
+<img alt="SÓTANO Logo" class="h-8 md:h-10 brightness-200" src="https://lh3.googleusercontent.com/aida/ADBb0ujAGvdz2dt1ZnFSUjZ0fbp-MTggYhus3LGUyW4bSx68wjnPwRN6z3V38Civds52XfdK9XyQM4JhV20JrfftnE6hTPA-mmKzaKw67LsekdI6XzGImuok8uEsjoHySlza4H9RD9ezu_0nX25AirH-L_ORXn6hsH5AQIpnG6VimPoxKpUYggMmitLtsIwEzprf8TIJtfZCW1O6PJQfLF9VoWrZkvp7tQCulxCK1nzMqi6xJS1DEcc0zUf_s9M"/>
+</div>
+<div class="flex items-center">
+<button class="text-primary hover:bg-primary hover:text-ink-black transition-colors duration-200 p-2 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="min-h-screen flex flex-col items-center justify-center pt-24 pb-32 px-margin-mobile relative">
+<!-- Background Atmospheric Element -->
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<div class="w-[80vw] h-[80vw] border border-white rounded-full"></div>
+<div class="absolute w-[60vw] h-[60vw] border border-white rounded-full"></div>
+</div>
+<!-- Success Central Anchor -->
+<section class="flex flex-col items-center text-center max-w-2xl z-10">
+<!-- Symbolic Icon: Stylized Gothic Cross / Checkmark Hybrid -->
+<div class="relative mb-stack-lg group">
+<div class="absolute inset-0 bg-white blur-3xl opacity-10 rounded-full scale-150 transition-transform duration-1000 group-hover:scale-110"></div>
+<div class="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center border-2 border-primary relative overflow-hidden">
+<!-- Technical Lines -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-white opacity-20"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-px bg-white opacity-20"></div>
+<!-- The Mark -->
+<span class="material-symbols-outlined text-[64px] md:text-[80px] text-primary gothic-glow" data-icon="check_circle" style="font-variation-settings: 'FILL' 0, 'wght' 200;">check_circle</span>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="font-headline-lg-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl uppercase tracking-widest text-primary mb-4">
+                UBICACIÓN SINCRONIZADA
+            </h1>
+<!-- Technical Subtext -->
+<div class="flex flex-col items-center gap-6">
+<p class="font-mono-ui text-mono-ui text-on-surface-variant max-w-md leading-relaxed border-l border-white/20 pl-6 text-left">
+<span class="block mb-2 text-[10px] uppercase tracking-[0.3em] opacity-50">Log_Session: 0x2A1F</span>
+                    Coordenadas del archivo establecidas. Tu radio de búsqueda local ha sido actualizado para reflejar el inventario disponible en tu sector.
+                </p>
+<!-- Micro Technical Details -->
+<div class="flex gap-4 font-mono-ui text-[10px] text-on-surface-variant/40 uppercase tracking-widest">
+<span class="border border-white/10 px-2 py-1">Lat: 40.4168° N</span>
+<span class="border border-white/10 px-2 py-1">Lon: 3.7038° W</span>
+<span class="border border-white/10 px-2 py-1">Status: Stable</span>
+</div>
+</div>
+</section>
+<!-- CTA Anchor -->
+<div class="fixed bottom-margin-mobile md:bottom-margin-desktop left-0 w-full px-margin-mobile md:px-margin-desktop flex justify-center z-20">
+<button class="w-full md:w-auto md:min-w-[400px] bg-stark-white text-ink-black font-label-caps text-label-caps py-6 px-12 uppercase tracking-[0.2em] hover:bg-ink-black hover:text-stark-white hover:border hover:border-white transition-all duration-500 active:scale-95 flex items-center justify-center gap-4">
+                ENTRAR AL ARCHIVO
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Side Decoration (Brutalist Lines) -->
+<div class="fixed left-6 top-1/2 -translate-y-1/2 h-[60vh] w-px bg-gradient-to-b from-transparent via-white/20 to-transparent hidden lg:block"></div>
+<div class="fixed right-6 top-1/2 -translate-y-1/2 h-[60vh] w-px bg-gradient-to-b from-transparent via-white/20 to-transparent hidden lg:block"></div>
+<div class="fixed left-6 bottom-6 font-mono-ui text-[10px] uppercase tracking-[0.5em] origin-left -rotate-90 text-on-surface-variant/30 hidden lg:block">
+        System_Authorization_Success
+    </div>
+<script>
+        // Subtle Mouse Interaction for Atmosphere
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.absolute.bg-white.blur-3xl');
+            if (glow) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+                glow.style.transform = `translate(${x}px, ${y}px) scale(1.5)`;
+            }
+        });
+
+        // Entrance animation logic
+        window.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('h1, p, .relative.mb-stack-lg, .fixed.bottom-margin-mobile');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 200 + (index * 150));
+            });
+        });
+    </script>
+</body></html>

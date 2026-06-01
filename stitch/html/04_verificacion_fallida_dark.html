@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SÓTANO | ERROR DE VERIFICACIÓN</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#c6c6c7",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-bright": "#3a3939",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "on-primary": "#2f3131",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-secondary": "#303030",
+                        "background": "#141313",
+                        "primary": "#ffffff",
+                        "on-background": "#e5e2e1",
+                        "on-primary-fixed": "#1a1c1c",
+                        "outline-variant": "#444748",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-tertiary-container": "#636565",
+                        "on-primary-fixed-variant": "#454747",
+                        "secondary": "#c6c6c6",
+                        "on-secondary-container": "#b5b5b5",
+                        "surface-dim": "#141313",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-primary-container": "#636565",
+                        "surface-variant": "#353434",
+                        "surface-container-highest": "#353434",
+                        "ink-black": "#000000",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "ghost-gray": "#1A1A1A",
+                        "outline": "#8e9192",
+                        "tertiary-container": "#e2e2e2",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474747",
+                        "deep-obsidian": "#0A0A0A",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#e2e2e2",
+                        "on-tertiary": "#2f3131",
+                        "primary-fixed": "#e2e2e2",
+                        "stark-white": "#FFFFFF",
+                        "tertiary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#313030",
+                        "on-error": "#690005",
+                        "surface": "#141313",
+                        "inverse-primary": "#5d5f5f",
+                        "secondary-container": "#474747"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "stack-xl": "80px",
+                        "stack-lg": "40px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["EB Garamond"],
+                        "display-xl": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "mono-ui": ["JetBrains Mono"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display-xl-mobile": ["EB Garamond"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>body {
+    background-color: #141313;
+    color: #FFF;
+    overflow-x: hidden
+    }
+.film-grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAOUeiBd1gGv_z1BQebmQmM1K67XqWD99fF28ZscsjsJFgo5njS9MpGjurSZ9RKIy8i7Xu5Vh7YladDkoGuJCOWNkzPNX_nzkwegupMw6kxXDSn1EL7vwUeCbTrGSbg51IE0GUxlKd2CcihSACEqfzKsX1y_7hXZduz9drFxkyqA3gbB4SDriOHFQWZ3-INR1ygbJu64R8nqtRXcauXAsjKiKv6lJMExWsFOgobwPqbWEncLSuMIJk_hVIz2hYruyNFOR9ZcW-RYfE)
+    }
+.gothic-x {
+    width: 80px;
+    height: 80px;
+    position: relative
+    }
+.gothic-x::before, .gothic-x::after {
+    content: "";
+    position: absolute;
+    background-color: #FFF;
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0
+    }
+.gothic-x::before {
+    transform: rotate(45deg)
+    }
+.gothic-x::after {
+    transform: rotate(-45deg)
+    }
+.btn-hover-invert:hover {
+    background-color: #000 !important;
+    color: #FFF !important;
+    border-color: #FFF
+    }
+.fade-in {
+    animation: fadeIn 1s ease-out forwards
+    }
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+        } to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }</style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- Film Grain Overlay -->
+<div class="film-grain"></div>
+<!-- Main Layout Container -->
+<main class="min-h-screen flex flex-col items-center justify-between py-stack-lg px-margin-mobile md:px-margin-desktop">
+<!-- Top App Bar Content (Header) -->
+<header class="w-full flex justify-center items-center h-20 fade-in">
+<img alt="SÓTANO Logo" class="h-16 md:h-20 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhFzJx8NajsR0sqKQmyPAK_rJB2pE73zNQJuRMAls1sBsEb1ukT5bbHeFWvpUbX7NsT-as6sHVFKVcOM3miAsisJxBLf29sJvyLzV7ESzjNg3t9Rapg3Uv1OycRwCIRjsZFQJQW10ozp0oq761kFfrFoFrw1OJLSaVE76HMfwOO9YFhgJHy_a06Yf1NsD7Cu2TH79ayPM_tPplg50xej2R_Eb76IZqtHeAO3nC5Q5a3cgua3Oi_EDV_hn4"/>
+</header>
+<!-- Central Content Canvas -->
+<section class="flex flex-col items-center justify-center max-w-lg w-full text-center space-y-stack-lg fade-in" style="animation-delay: 0.2s;">
+<!-- Custom Gothic Error Icon -->
+<div class="mb-gutter flex justify-center items-center">
+<div class="gothic-x"></div>
+</div>
+<!-- Error Content -->
+<div class="space-y-4">
+<h1 class="font-headline-lg text-headline-lg md:text-[36px] tracking-[0.25em] text-stark-white uppercase">
+                    CÓDIGO INVÁLIDO
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto leading-relaxed">
+                    El código ingresado no coincide o ha expirado. Por favor, intenta nuevamente.
+                </p>
+</div>
+<!-- Action Cluster -->
+<div class="w-full flex flex-col space-y-6 pt-stack-lg">
+<button class="btn-hover-invert w-full bg-stark-white text-ink-black font-label-caps text-label-caps py-5 transition-all duration-300 border border-stark-white active:scale-95">
+                    REINTENTAR
+                </button>
+<button class="w-full text-stark-white font-label-caps text-label-caps uppercase tracking-widest hover:text-outline transition-colors active:scale-95">
+<span class="border-b border-stark-white pb-1">SOLICITAR NUEVO CÓDIGO</span>
+</button>
+</div>
+</section>
+<!-- Footer / Technical Detail -->
+<footer class="w-full flex flex-col items-center space-y-4 text-outline font-mono-ui text-[10px] uppercase tracking-tighter opacity-50 fade-in" style="animation-delay: 0.4s;">
+<div class="w-12 h-[1px] bg-outline mb-2"></div>
+<p>Error Ref: VERIF_FAILURE_009</p>
+<p>© 2024 SÓTANO ARCHIVE CORE</p>
+</footer>
+</main>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 -z-10 bg-background pointer-events-none">
+<!-- Subtle linear gradient to create depth -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-deep-obsidian/20 to-black opacity-50"></div>
+</div>
+<script>
+        // Micro-interaction for the Reintentar button
+        document.querySelector('button').addEventListener('click', function() {
+            this.classList.add('scale-95');
+            setTimeout(() => {
+                this.classList.remove('scale-95');
+                // Potential logic to redirect back to input
+            }, 150);
+        });
+    </script>
+</body></html>

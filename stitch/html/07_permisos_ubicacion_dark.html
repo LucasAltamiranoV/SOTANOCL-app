@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.grain-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAgWBe64_YL8L2egyhKrtBhHjwZPKTKsLqSdPCsJ887AFWW3Cc4T-lncoFkqmlTI2QaO88DP0f3THjede1ZzLUVmlBzU2USm6VWcD0e6Mjy8-ILsuEIv67o9UU6KgM03k1jntqCQnSLGEbzozMglVLK24Npod5rW6XQ2PGZ3HmkshIRggUKtQv2CSU9kcu0955Tz-iDCdcQT3I33SFQcijw9-PF63jiEgsTTiT2SlCR7rJ5ExbbADOUAHSLxGsqmOeXTTrpmxveoPw);
+    opacity: 0.03;
+    pointer-events: none
+    }
+.map-gradient {
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.8) 100%)
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "stark-white": "#FFFFFF",
+                      "tertiary": "#ffffff",
+                      "surface-tint": "#c6c6c7",
+                      "surface": "#141313",
+                      "secondary-container": "#474747",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary": "#2f3131",
+                      "error-container": "#93000a",
+                      "on-primary": "#2f3131",
+                      "surface-bright": "#3a3939",
+                      "on-secondary-fixed": "#1b1b1b",
+                      "background": "#141313",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#313030",
+                      "outline": "#8e9192",
+                      "on-background": "#e5e2e1",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "on-tertiary-container": "#636565",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-primary-fixed-variant": "#454747",
+                      "surface-dim": "#141313",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "surface-container-low": "#1c1b1b",
+                      "ink-black": "#000000",
+                      "on-surface-variant": "#c4c7c8",
+                      "error": "#ffb4ab",
+                      "on-secondary-container": "#b5b5b5",
+                      "ghost-gray": "#1A1A1A",
+                      "inverse-surface": "#e5e2e1",
+                      "outline-variant": "#444748",
+                      "on-surface": "#e5e2e1",
+                      "inverse-primary": "#5d5f5f",
+                      "primary-container": "#e2e2e2",
+                      "secondary": "#c6c6c6",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-secondary": "#303030",
+                      "primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "deep-obsidian": "#0A0A0A",
+                      "primary-fixed-dim": "#c6c6c7",
+                      "surface-container-highest": "#353434",
+                      "surface-container": "#201f1f",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-container": "#e2e2e2",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed": "#e2e2e2",
+                      "on-primary-fixed": "#1a1c1c",
+                      "secondary-fixed-dim": "#c6c6c6",
+                      "on-primary-container": "#636565",
+                      "surface-variant": "#353434",
+                      "on-secondary-fixed-variant": "#474747"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "unit": "4px",
+                      "stack-lg": "40px",
+                      "gutter": "16px",
+                      "stack-xl": "80px"
+              },
+              "fontFamily": {
+                      "body-md": ["hankenGrotesk"],
+                      "headline-md": ["ebGaramond"],
+                      "display-xl-mobile": ["ebGaramond"],
+                      "display-xl": ["ebGaramond"],
+                      "mono-ui": ["jetbrainsMono"],
+                      "label-caps": ["hankenGrotesk"],
+                      "headline-lg": ["ebGaramond"],
+                      "body-lg": ["hankenGrotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}],
+                      "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-stark-white font-body-md overflow-hidden antialiased">
+<div class="grain-overlay fixed inset-0 z-50"></div>
+<!-- Navigation Shell (Suppressed contextually for modal focus, but keeping Top Bar as branding) -->
+<header class="fixed top-0 left-0 w-full z-40 bg-deep-obsidian border-b border-white flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<span class="material-symbols-outlined text-stark-white">menu</span>
+<h1 class="font-headline-lg text-headline-lg tracking-tighter uppercase text-stark-white">SÓTANO</h1>
+<span class="material-symbols-outlined text-stark-white">shopping_bag</span>
+</header>
+<!-- Background Content: Dark High-Contrast Map -->
+<main class="relative w-full h-screen">
+<div class="absolute inset-0 bg-ink-black overflow-hidden">
+<img class="w-full h-full object-cover grayscale brightness-50 opacity-40 contrast-150 scale-110" data-alt="A dark and moody satellite view of a metropolitan city at night, rendered in extreme high contrast black and white. The urban grid is defined by sharp, glowing lines of light against deep obsidian shadows. The visual style is technical, architectural, and reminiscent of a luxury brand's aesthetic. The atmosphere is solemn and sophisticated, perfectly aligned with a minimalist underground fashion identity." data-location="Madrid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtZe-YUUWT1-1ZZk0KkxDBPrONGrn-SWigxmtfnQPkuwnijvGNYPg7btJMfir5_1B_rwwE0KmWxNBhYgXXDsA-Kt5SjkuI2VOQmJ2hKLvAhreLdCtWgOS5QkOePeguIsufK4Vw0sDIDNIlTlD5LzS-oJyp3D5_vM53GJuOurXfnWDo-BJ0KB_eCr8-niDiGmEyBwY_QE_SSicPLzkI2RSISiYKETgKbnBYdFJ8j3ui2DKxUndeU3kZY3wyJIxTb3ejxqjQwgvTuOs"/>
+<div class="absolute inset-0 map-gradient"></div>
+</div>
+<!-- Decorative Map UI elements -->
+<div class="absolute top-24 left-margin-mobile font-mono-ui text-[10px] uppercase tracking-widest opacity-40">
+            Scanning_Coordinate_Grid...<br/>
+            LAT: 40.4168 N | LONG: 3.7038 W
+        </div>
+<!-- Modal Overlay -->
+<div class="absolute inset-0 flex items-end md:items-center justify-center p-gutter z-50 bg-ink-black/60 backdrop-blur-[2px]">
+<div class="w-full max-w-md bg-deep-obsidian border border-stark-white p-stack-lg flex flex-col items-center text-center animate-in fade-in slide-in-from-bottom-8 duration-500">
+<div class="w-16 h-16 border border-stark-white flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-stark-white text-[32px]">location_on</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-6 uppercase tracking-tight">
+                    ¿PERMITIR QUE SÓTANO ACCEDA A TU UBICACIÓN?
+                </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-sm">
+                    El acceso a tu ubicación nos permite filtrar las piezas de archivo disponibles en tu radio de cercanía.
+                </p>
+<!-- Action Buttons -->
+<div class="w-full space-y-3">
+<button class="group relative w-full h-14 bg-stark-white text-ink-black font-mono-ui text-mono-ui uppercase font-bold transition-all duration-300 hover:bg-ink-black hover:text-stark-white border border-stark-white flex items-center justify-center active:scale-95">
+                        Permitir mientras se usa la app
+                    </button>
+<button class="group relative w-full h-14 bg-transparent text-stark-white font-mono-ui text-mono-ui uppercase transition-all duration-300 hover:bg-stark-white hover:text-ink-black border border-stark-white flex items-center justify-center active:scale-95">
+                        Permitir una vez
+                    </button>
+<button class="group relative w-full h-14 bg-transparent text-outline font-mono-ui text-mono-ui uppercase transition-all duration-300 hover:text-stark-white flex items-center justify-center active:scale-95">
+                        No permitir
+                    </button>
+</div>
+<div class="mt-8 flex gap-2">
+<div class="w-1 h-1 bg-stark-white"></div>
+<div class="w-1 h-1 bg-outline/30"></div>
+<div class="w-1 h-1 bg-outline/30"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Filtered for focused permission task, but visible at base level) -->
+<!-- According to "Destination Rule", we suppress the BottomNavBar because this is a focused Task screen -->
+<script>
+        // Simple micro-interaction for button feedback
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = button.closest('.max-w-md');
+                modal.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    window.location.reload(); // Simulate acceptance/rejection flow
+                }, 400);
+            });
+        });
+
+        // Atmospheric flicker effect on technical text
+        const technicalText = document.querySelector('.font-mono-ui');
+        setInterval(() => {
+            technicalText.style.opacity = Math.random() * 0.4 + 0.2;
+        }, 1500);
+    </script>
+</body></html>

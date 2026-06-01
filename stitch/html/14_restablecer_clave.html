@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #141313;
+    color: #e5e2e1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden
+    }
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAm9jYBidm8AV8CZE_xdxkoLS4FMtWCM0ujWDmPqZ6-yGMmtbA2FoUDXBhGAULPj71Qg2dbnFzfmdjrFFKkoIZ3C4lOUk8CYPmjG15cdsufoExS40-ZVVSPcvexCugLy05qL7_pbY2sbNjuj4bnKLx2vfGmCCQ6C5OAWLKy37frHElEMdYAryG6_q1ywAHtx9Xz8JM10mSmORq0UCATW5y0_W1ioer4drl4q3BfxCJ2j13W3d5KBiPwF8lM90-KZqmQcX5FkPxkQQI)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24
+    }
+/* Custom transition for button inversion */
+.btn-invert:hover {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important
+    }
+/* Input focus state */
+.input-minimal:focus {
+    outline: none;
+    border-bottom-width: 2px;
+    border-color: #fff
+    }
+.fade-in {
+    animation: fadeIn 1.2s ease-out forwards
+    }
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+        } to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }</style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#454747",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-low": "#1c1b1b",
+                    "surface": "#141313",
+                    "outline": "#8e9192",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-primary": "#2f3131",
+                    "ink-black": "#000000",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary": "#2f3131",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "stark-white": "#FFFFFF",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "outline-variant": "#444748",
+                    "on-surface": "#e5e2e1",
+                    "primary": "#ffffff",
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#c6c6c7",
+                    "tertiary-container": "#e2e2e2",
+                    "surface-variant": "#353434",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "surface-container-high": "#2a2a2a",
+                    "inverse-primary": "#5d5f5f",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-background": "#e5e2e1",
+                    "on-error": "#690005",
+                    "on-secondary": "#303030",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed": "#1a1c1c",
+                    "inverse-on-surface": "#313030",
+                    "surface-bright": "#3a3939",
+                    "surface-container": "#201f1f",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#353434",
+                    "primary-fixed": "#e2e2e2",
+                    "on-surface-variant": "#c4c7c8",
+                    "secondary-container": "#474747",
+                    "deep-obsidian": "#0A0A0A",
+                    "primary-container": "#e2e2e2",
+                    "background": "#141313",
+                    "tertiary": "#ffffff",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#e2e2e2",
+                    "surface-dim": "#141313",
+                    "on-secondary-container": "#b5b5b5",
+                    "secondary": "#c6c6c6",
+                    "on-secondary-fixed": "#1b1b1b",
+                    "on-secondary-fixed-variant": "#474747",
+                    "on-primary-container": "#636565",
+                    "ghost-gray": "#1A1A1A",
+                    "on-tertiary-container": "#636565"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-xl": "80px",
+                    "unit": "4px",
+                    "stack-lg": "40px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "display-xl": ["EB Garamond"],
+                    "mono-ui": ["JetBrains Mono"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["EB Garamond"],
+                    "headline-lg": ["EB Garamond"],
+                    "display-xl-mobile": ["EB Garamond"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "mono-ui": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "display-xl-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-ink-black">
+<div class="grain-overlay"></div>
+<!-- Navigation Suppressed for Transactional Flow -->
+<main class="min-h-screen flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-xl">
+<!-- Brand Identity -->
+<div class="mb-stack-lg flex flex-col items-center fade-in">
+<img alt="SÓTANO Logo" class="h-24 md:h-32 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhFzJx8NajsR0sqKQmyPAK_rJB2pE73zNQJuRMAls1sBsEb1ukT5bbHeFWvpUbX7NsT-as6sHVFKVcOM3miAsisJxBLf29sJvyLzV7ESzjNg3t9Rapg3Uv1OycRwCIRjsZFQJQW10ozp0oq761kFfrFoFrw1OJLSaVE76HMfwOO9YFhgJHy_a06Yf1NsD7Cu2TH79ayPM_tPplg50xej2R_Eb76IZqtHeAO3nC5Q5a3cgua3Oi_EDV_hn4"/>
+</div>
+<!-- Reset Password Container -->
+<div class="w-full max-w-md fade-in" style="animation-delay: 0.2s;">
+<header class="text-center mb-12">
+<h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl text-primary tracking-tighter mb-4">
+                    NUEVA CONTRASEÑA
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant uppercase tracking-widest opacity-80">
+                    Crea una clave segura para tu cuenta.
+                </p>
+</header>
+<form class="space-y-12" id="reset-form">
+<!-- Field 1 -->
+<div class="relative group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 transition-colors group-focus-within:text-primary" for="new-password">
+                        NUEVA CONTRASEÑA
+                    </label>
+<div class="relative">
+<input class="input-minimal w-full bg-transparent border-b border-outline-variant py-4 font-mono-ui text-body-lg text-primary placeholder:text-surface-variant focus:border-primary transition-all duration-300" id="new-password" placeholder="********" required="" type="password"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword('new-password')" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+</div>
+</div>
+<!-- Field 2 -->
+<div class="relative group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 transition-colors group-focus-within:text-primary" for="confirm-password">
+                        REPETIR CONTRASEÑA
+                    </label>
+<div class="relative">
+<input class="input-minimal w-full bg-transparent border-b border-outline-variant py-4 font-mono-ui text-body-lg text-primary placeholder:text-surface-variant focus:border-primary transition-all duration-300" id="confirm-password" placeholder="********" required="" type="password"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword('confirm-password')" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="pt-8">
+<button class="btn-invert w-full bg-stark-white text-ink-black font-label-caps text-label-caps py-6 tracking-[0.2em] transition-all duration-500 hover:scale-[1.02] active:scale-95 border border-transparent" type="submit">
+                        ACTUALIZAR CONTRASEÑA
+                    </button>
+</div>
+</form>
+<footer class="mt-16 text-center">
+<a class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.3em] hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1" href="#">
+                    VOLVER AL INICIO DE SESIÓN
+                </a>
+</footer>
+</div>
+</main>
+<!-- Side Decoration (Brutalist Lines) -->
+<div class="fixed left-margin-desktop top-0 h-full w-[1px] bg-outline-variant/20 hidden md:block"></div>
+<div class="fixed right-margin-desktop top-0 h-full w-[1px] bg-outline-variant/20 hidden md:block"></div>
+<script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const btn = input.nextElementSibling.querySelector('span');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'visibility';
+            }
+        }
+
+        document.getElementById('reset-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            
+            // Visual feedback interaction
+            btn.textContent = 'PROCESANDO...';
+            btn.classList.add('opacity-50');
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = 'CONTRASEÑA ACTUALIZADA';
+                btn.classList.remove('opacity-50', 'bg-stark-white');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                
+                // Show a brief success state
+                setTimeout(() => {
+                    console.log('Password successfully reset flow.');
+                }, 1500);
+            }, 2000);
+        });
+
+        // Atmospheric parallax effect on background grain
+        document.addEventListener('mousemove', (e) => {
+            const grain = document.querySelector('.grain-overlay');
+            const x = (e.clientX / window.innerWidth) * 20;
+            const y = (e.clientY / window.innerHeight) * 20;
+            grain.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>
